@@ -1,0 +1,12 @@
+# DeepSeek-V4.1-Flash-1214 with a local Keys-style uncensoring sidecar.
+# Append these lines to the 1214 copy's scripts/local.sh, below your own WORKER*, HF_CACHE, NFS_PATH, RANK_LOCAL ...
+MODEL_ID=deepseek-ai/DeepSeek-V4.1-Flash-1214
+MODEL_REVISION=8108c1f477ea07125394e8be834696f6f9b13cfe
+ABLIT=1
+ABLIT_LOCAL=1                                      # the sidecar is a file made on this Spark: nothing is downloaded
+ABLIT_ID=local/keys-DeepSeek-V4.1-Flash-1214-Abliterated
+ABLIT_SIDECAR=wo_b_l10_35_1214.safetensors
+ABLIT_REVISION=pending                             # the first 40 hex digits of the sidecar's sha256 (README, step 4)
+KIT_SUFFIX=-1214                                   # a kit folder of its own: verify_kit.sh writes the image bias into it
+STATE_DIR=$HOME/.local/state/dsv41-tensorfold-1214 # its own prepared marker and locks, beside a 1017 install
+PREP_CPUS=8                                        # prepare.sh's containers use at most 8 CPUs
